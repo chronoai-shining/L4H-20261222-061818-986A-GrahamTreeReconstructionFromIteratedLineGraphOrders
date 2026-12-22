@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Empty vertex types are allowed by the binder but excluded later, because IsTree includes Connected, which requires Nonempty V. Edge sets of a type in Type stay in Type, so no universe issue arises.",
+      "clause": "graphs",
+      "conclusion": "This clause has no conclusion of its own; it fixes the two vertex types on which the tree hypotheses, the sequence comparison and the isomorphism are stated.",
+      "definitions": "SimpleGraph V is an irreflexive symmetric adjacency relation, so graphs are simple and undirected, as in the assumptions and in Cooper, Kay and Swifton, page 1.",
+      "dependencies": "Uses Finite and SimpleGraph from Mathlib, reached through the three imports of the target, which elaborated at Mathlib 56a005855ea17e0b0958f73ec801ae140b0a1679.",
+      "hypotheses": "Finiteness is the only added hypothesis. It is implicit in the source because the sequence must consist of integers, and the trees of Cooper, Kay and Swifton are finite.",
+      "nonvacuity": "Finite nonempty types such as Fin 5 carry trees, for example pathGraph 5, which satisfies IsTree by isTree_pathGraph_add_one; I checked this in Lean.",
+      "quantifiers": "The target quantifies over all types V and W in Type with Finite instances and all simple graphs T on V and U on W, so up to isomorphism it ranges over every pair of finite simple graphs on possibly different vertex sets.",
+      "scope_and_credit": "Bundling two independent vertex types follows the Open Math Agents statement credited to @ishaanzee, lines 35 to 37, which the reference acknowledges.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For the one-vertex tree the edge set is empty, so the next type is empty and every later type is empty too, giving the zeros stated in the assumptions.",
+      "clause": "line",
+      "conclusion": "The clause produces a bundled graph. I checked by rfl that one step from T has vertex type T.edgeSet, so the order after one step is the number of edges of T.",
+      "definitions": "The next bundled graph is the edge set of the graph as a type with the Mathlib line graph on it, whose adjacency is distinctness plus a shared endpoint, LineGraph.lean lines 34 to 36, the definition of point 1.",
+      "dependencies": "Depends on SimpleGraph.edgeSet and SimpleGraph.lineGraph from Mathlib.Combinatorics.SimpleGraph.LineGraph, imported directly by the target.",
+      "hypotheses": "No hypothesis is placed on the step. The line graph of an edgeless graph lives on an empty type, matching the assumption that a graph without edges yields no vertices.",
+      "nonvacuity": "For pathGraph 5 the edge set has four elements, so the step yields the path on four vertices; the step is not degenerate on nontrivial trees.",
+      "quantifiers": "gardenNextLine is defined for every bundled graph, a pair of a type and a simple graph on it, without restriction, so each step applies to whatever graph the previous step produced.",
+      "scope_and_credit": "Using the Mathlib line graph matches the Garden link to the standard line graph and point 1 of this inventory, which reuses the same declaration.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The one-vertex tree is included, since a nonempty subsingleton type carries a tree by IsTree.of_subsingleton, checked in Lean; its sequence 1, 0, 0 and so on singles it out.",
+      "clause": "trees",
+      "conclusion": "The clause contributes hypotheses only; the conclusion is the isomorphism of the uniqueness clause.",
+      "definitions": "Mathlib IsTree extends Connected, which includes Nonempty, and adds IsAcyclic, so a tree is a nonempty connected acyclic simple graph, as in the assumptions and in Cooper, Kay and Swifton.",
+      "dependencies": "IsTree is the structure at line 57 of Mathlib.Combinatorics.SimpleGraph.Acyclic at the pinned commit, which the target imports.",
+      "hypotheses": "Both graphs must be trees because the question asks whether a tree is determined among trees; Conjecture 1 of Cooper, Kay and Swifton says each sequence is realised by at most one tree.",
+      "nonvacuity": "pathGraph 5 satisfies IsTree, checked in Lean, so the tree hypotheses hold together with the finiteness instances.",
+      "quantifiers": "T.IsTree and U.IsTree are assumed for the same arbitrary T and U of the graphs clause, matching the source restriction that G is a tree on both sides of the comparison.",
+      "scope_and_credit": "The restriction to trees is the Garden's own condition that G is a tree; Graham is credited as author in the Garden header.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For the one-vertex tree the zero term is one, checked by simp in Lean, and for any tree on n vertices it is n.",
+      "clause": "initial",
+      "conclusion": "I checked by rfl that gardenOrder T 0 equals Nat.card V, the first term of the source sequence, the number of vertices of the tree itself.",
+      "definitions": "gardenOrder T k applies gardenNextLine k times to the pair of V and T; for k equal to zero this is the identity, matching the statement that L to the power zero of G is G.",
+      "dependencies": "Uses Nat.card from Mathlib.SetTheory.Cardinal.Finite and the Sigma type, both elaborated without errors.",
+      "hypotheses": "No hypothesis is added; the starting point is the same T on V that the trees clause constrains.",
+      "nonvacuity": "The zero term separates trees of different orders, so the hypothesis of equal sequences does not hold for all pairs.",
+      "quantifiers": "The starting bundled graph is the pair of V and T itself, used for every index, so the index zero term is evaluated on the original tree unchanged.",
+      "scope_and_credit": "The source sequence starts with the number of vertices of G itself, so including index zero is required, and it is present.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "After an empty graph every later type is empty and Nat.card gives zero, so the zeros after a path has collapsed are represented.",
+      "clause": "orders",
+      "conclusion": "The term at index k equals the number of vertices of the k-th iterated line graph of T. I checked by rfl that gardenOrder of T at k plus one equals gardenOrder of the line graph of T at k.",
+      "definitions": "The term is Nat.card of the vertex type of the k-th iterate. By Function.iterate_succ_apply', checked in Lean, the iterate at k plus one is the line graph of the iterate at k, as in the statement.",
+      "dependencies": "Uses Function.iterate and Nat.card from Mathlib.SetTheory.Cardinal.Finite, plus the step of the line clause; all elaborated at the pinned Mathlib commit.",
+      "hypotheses": "All iterates are finite because V is finite and each step passes to a subset of Sym2 of a finite type, so Nat.card gives the true number of vertices and never the default zero for infinite types.",
+      "nonvacuity": "For the star with three leaves the orders are 4, 3, 3, 3 and so on, and for pathGraph 5 they are 5, 4, 3, 2, 1, 0, so the terms carry information.",
+      "quantifiers": "For each natural number k the term is the order of the k-th iterate, and k ranges over all natural numbers, covering every written term and those implied by the ellipsis.",
+      "scope_and_credit": "Counting vertices at every step is exactly the Garden sequence and the Graham sequence of Definition 1 of Cooper, Kay and Swifton.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Equal sequences force equal orders at index zero and equal edge counts at index one, consistent with a tree on n vertices having n minus 1 edges, so any difference between two trees of the same order can appear only from index two on.",
+      "clause": "sequence",
+      "conclusion": "The clause is a hypothesis and feeds the uniqueness conclusion; it adds no conclusion of its own.",
+      "definitions": "It is equality of natural numbers gardenOrder T k and gardenOrder U k for each k, which is equality of the two integer sequences of the source.",
+      "dependencies": "Uses only the gardenOrder definition and equality of natural numbers.",
+      "hypotheses": "This is the only data about the pair; nothing about degrees or diameters is assumed, matching the source, which gives just a sequence of integers.",
+      "nonvacuity": "The hypothesis holds for T equal to U, checked in Lean for pathGraph 5, and holds at indices zero and one for many nonisomorphic pairs, so it restricts only through the later terms.",
+      "quantifiers": "The hypothesis is universally quantified over every natural number k, so the two infinite sequences agree in every term, not only in a finite prefix.",
+      "scope_and_credit": "Comparing all terms is exactly Graham equivalence as defined by Cooper, Kay and Swifton on page 1.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Isomorphism is the right notion because the vertex types may differ; equality of graphs would be ill typed or false for relabelled copies of one tree.",
+      "clause": "uniqueness",
+      "conclusion": "Determining a tree from its sequence means that any two trees with the same sequence are isomorphic, Conjecture 1 of Cooper, Kay and Swifton; two nonisomorphic trees with equal sequences would refute it.",
+      "definitions": "The isomorphism type is SimpleGraph.Iso, a bijection of vertex types that preserves and reflects adjacency, the standard isomorphism of graphs.",
+      "dependencies": "SimpleGraph.Iso and its notation come from Mathlib through the imports; the axioms printed for the target are only propext, Classical.choice and Quot.sound.",
+      "hypotheses": "The conclusion uses no assumptions beyond those of the trees and sequence clauses.",
+      "nonvacuity": "The conclusion is not trivially true, since nonisomorphic trees share their first two terms, and not trivially false, since T is isomorphic to itself by Iso.refl, checked in Lean.",
+      "quantifiers": "The conclusion asserts that the type of graph isomorphisms from T to U is nonempty, so at least one isomorphism exists between the two trees, that is, determination up to relabeling.",
+      "scope_and_credit": "The status is unchanged: only the lower bound of Cooper, Kay and Swifton and small computations are known. Graham is the proposer and mdevos only the poster.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "07eccb528853ff96b6cf9a97acc14bf8f8b9b54a810d9b1cd6bd7da6674cac8b",
+  "repository": "lean4human/L4H-20261222-061818-986A-GrahamTreeReconstructionFromIteratedLineGraphOrders",
+  "reviewer_operation": "site-review-Yafvkj5W7Y378jgM5bW38i1fTUMyuPw3NUfP7PoS__U",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The seven clauses cover the whole Garden question. Graphs fixes two finite simple graphs on independent vertex types, line gives the line graph step of point 1, trees restricts both graphs to nonempty connected acyclic graphs, initial and orders give every term of the sequence starting with the order of the tree itself, sequence compares the two infinite sequences term by term, and uniqueness asks for an isomorphism. Nothing in the source is omitted, and only finiteness, implicit in an integer sequence, is added.",
+  "source_digest": "62c718e7b3373514ef02409320f41df604b38ebd166684fb853e34c09c3f0146",
+  "target_id": "proposition"
+}

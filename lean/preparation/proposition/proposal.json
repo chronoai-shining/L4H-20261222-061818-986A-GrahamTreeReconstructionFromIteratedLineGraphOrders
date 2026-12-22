@@ -1,0 +1,111 @@
+{
+  "clauses": [
+    {
+      "excerpt": "for every graph",
+      "id": "graphs",
+      "lean_fragment": "[Finite V] [Finite W] (T : SimpleGraph V) (U : SimpleGraph W)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "line graph",
+      "id": "line",
+      "lean_fragment": "⟨X.2.edgeSet, X.2.lineGraph⟩",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "is a tree",
+      "id": "trees",
+      "lean_fragment": "T.IsTree → U.IsTree",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "|V(G)|",
+      "id": "initial",
+      "lean_fragment": "⟨V, T⟩",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "|V(L(G))|, |V(L(L(G)))|",
+      "id": "orders",
+      "lean_fragment": "Nat.card (gardenNextLine^[k] ⟨V, T⟩).1",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "integer sequence",
+      "id": "sequence",
+      "lean_fragment": "∀ k : ℕ, gardenOrder T k = gardenOrder U k",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "can we determine it",
+      "id": "uniqueness",
+      "lean_fragment": "Nonempty (T ≃g U)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-9e2e24504acab84db6c28c3b2e2276ef7e3f7b79",
+  "reading": {
+    "en": {
+      "contribution": "A positive answer would distinguish every pair of nonisomorphic finite trees using only the orders of their iterated line graphs.",
+      "credit": "Open Problem Garden credits Ronald L. Graham. Cooper, Kay and Swifton state the conjecture explicitly and give a lower bound for the number of distinct sequences. The encoding follows the open statement by @ishaanzee.",
+      "motivation": "How much of the branching of a tree survives when each step records just one integer?",
+      "statement": "Let $T$ and $U$ be finite trees. Write $L^0(G)=G$ and $L^{k+1}(G)=L(L^k(G))$ for the iterated line graphs. If $|V(L^k(T))|=|V(L^k(U))|$ for every integer $k\\ge 0$, must $T$ and $U$ be isomorphic?",
+      "title": "Do the vertex counts of iterated line graphs determine a tree?"
+    },
+    "zh": {
+      "contribution": "若答案为是，仅记录每次取线图后的顶点数和原树的顶点数，就能区分任意两棵不同构的有限树。",
+      "credit": "Open Problem Garden 将问题归于 Ronald L. Graham。Cooper、Kay 和 Swifton 明确写出猜想，并给出了不同序列数目的下界。命题的编码参考 @ishaanzee 的开放声明。",
+      "motivation": "如果每一轮只记下一个顶点数，能保留多少关于原树分支结构的信息？",
+      "statement": "设 $T$ 和 $U$ 是两棵有限树。令 $L^0(G)=G$，并令 $L^{k+1}(G)=L(L^k(G))$，其中 $L$ 取图的线图。若每个整数 $k\\ge 0$ 都满足 $|V(L^k(T))|=|V(L^k(U))|$，则 $T$ 与 $U$ 是否一定同构？",
+      "title": "反复取线图得到的顶点数序列能否唯一确定一棵树？"
+    }
+  },
+  "repository": "lean4human/L4H-20261222-061818-986A-GrahamTreeReconstructionFromIteratedLineGraphOrders",
+  "review_scope": {
+    "boundary_cases": "Iteration zero gives the original order. A single vertex gives one followed by zeros. After an empty graph occurs, all remaining terms are zero.",
+    "correspondence": {
+      "conclusion": "There exists a graph isomorphism between the two original trees.",
+      "correspondence": "Taking zero steps preserves the given tree. Iterating the same operation on a graph paired with its vertex type permits the type to change. Comparing the cardinalities for all indices expresses equality of infinite sequences. Uniqueness is up to relabeling.",
+      "definitions": "Each step replaces the vertex type by the preceding edge set and the graph by its line graph. The starting graph is finite, so every step has finitely many vertices.",
+      "hypotheses": "Graphs are simple and undirected. A tree is nonempty, connected and acyclic. The vertices of $L(G)$ are the edges of $G$. Two distinct such vertices are adjacent exactly when the corresponding edges share an endpoint. If there are no edges the next graph has no vertices. The sequence includes all subsequent zeros.",
+      "reviewer": "site-review-Yafvkj5W7Y378jgM5bW38i1fTUMyuPw3NUfP7PoS__U",
+      "scope": "The question asks for uniqueness up to graph isomorphism from the entire infinite sequence. Equality of vertex counts at every step supplies exactly the given data. The known lower bound for the number of distinct sequences leaves uniqueness unresolved.",
+      "source_statement": "Let $T$ and $U$ be finite trees. Write $L^0(G)=G$ and $L^{k+1}(G)=L(L^k(G))$ for the iterated line graphs. If $|V(L^k(T))|=|V(L^k(U))|$ for every integer $k\\ge 0$, must $T$ and $U$ be isomorphic?"
+    },
+    "dependencies": "Finite simple graphs, connectedness, acyclicity, line graphs, finite cardinality, function iteration and graph isomorphism.",
+    "domains": "All finite nonempty trees, on possibly different vertex sets, and every nonnegative iteration index.",
+    "nonvacuity": "Two copies of the same tree under a relabeling have equal sequences. Many different trees already agree in their first two counts, which record vertices and edges.",
+    "preparer": "site-publication-9e2e24504acab84db6c28c3b2e2276ef7e3f7b79",
+    "reviewer": "site-review-Yafvkj5W7Y378jgM5bW38i1fTUMyuPw3NUfP7PoS__U",
+    "source_sha256": "62c718e7b3373514ef02409320f41df604b38ebd166684fb853e34c09c3f0146",
+    "target_digest": "56bc9e2b62d1f35189d018e311f76a331931c0052cca7ff3cb6673bbb3a159fb"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Ronald L. Graham"
+    ],
+    "locator": "Open Problem Garden 164, Problem, second sentence and sequence of vertex counts",
+    "path": "README.md",
+    "prior_credit": "Open Problem Garden credits Ronald L. Graham. Cooper, Kay and Swifton state the conjecture explicitly and give a lower bound for the number of distinct sequences. The encoding follows the open statement by @ishaanzee.",
+    "revision": "9e2e24504acab84db6c28c3b2e2276ef7e3f7b79",
+    "sha256": "62c718e7b3373514ef02409320f41df604b38ebd166684fb853e34c09c3f0146"
+  },
+  "source_digest": "62c718e7b3373514ef02409320f41df604b38ebd166684fb853e34c09c3f0146",
+  "sources": {
+    "README.md": {
+      "sha256": "62c718e7b3373514ef02409320f41df604b38ebd166684fb853e34c09c3f0146"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Combinatorics.SimpleGraph.Acyclic\nimport Mathlib.Combinatorics.SimpleGraph.LineGraph\nimport Mathlib.SetTheory.Cardinal.Finite\n\ndef gardenNextLine (X : Σ V : Type, SimpleGraph V) : Σ V : Type, SimpleGraph V :=\n  ⟨X.2.edgeSet, X.2.lineGraph⟩\n\nnoncomputable def gardenOrder {V : Type} (T : SimpleGraph V) (k : ℕ) : ℕ :=\n  Nat.card (gardenNextLine^[k] ⟨V, T⟩).1\n\ndef wishpool_target_prop : Prop :=\n  ∀ (V W : Type) [Finite V] [Finite W] (T : SimpleGraph V) (U : SimpleGraph W),\n    T.IsTree → U.IsTree →\n    (∀ k : ℕ, gardenOrder T k = gardenOrder U k) → Nonempty (T ≃g U)\n",
+    "state": "preparing",
+    "target_digest": "56bc9e2b62d1f35189d018e311f76a331931c0052cca7ff3cb6673bbb3a159fb"
+  },
+  "target_id": "proposition"
+}
