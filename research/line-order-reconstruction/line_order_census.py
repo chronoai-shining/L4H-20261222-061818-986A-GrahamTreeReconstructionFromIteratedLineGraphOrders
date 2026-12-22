@@ -50,10 +50,7 @@ def partition_trees(geng, n, max_depth=9, size_limit=3000000):
                         contribution = len(neighbors) - 1
                         for edge in neighbors:
                             degree[edge] += contribution
-                    next_order = sum(
-                        (degree[left] + degree[right] - 2) * (degree[left] + degree[right] - 3) // 2
-                        for neighbors in incident for left, right in combinations(neighbors, 2)
-                    )
+                    next_order = sum(value * (value - 1) // 2 for value in degree)
                     refined[next_order].append(code)
                 final_groups.extend(group for group in refined.values() if len(group) > 1)
             counts.append(sum(map(len, final_groups)))
