@@ -1,0 +1,18 @@
+1 [1, 0] unresolved groups 0 limit None
+2 [1, 0] unresolved groups 0 limit None
+3 [1, 0] unresolved groups 0 limit None
+4 [2, 2, 0] unresolved groups 0 limit None
+5 [3, 3, 0] unresolved groups 0 limit None
+6 [6, 6, 2, 0] unresolved groups 0 limit None
+7 [11, 11, 7, 0] unresolved groups 0 limit None
+8 [23, 23, 19, 6, 0] unresolved groups 0 limit None
+9 [47, 47, 42, 19, 0] unresolved groups 0 limit None
+10 [106, 106, 100, 58, 10, 0] unresolved groups 0 limit None
+11 [235, 235, 230, 166, 40, 0] unresolved groups 0 limit None
+12 [551, 551, 545, 454, 149, 10, 0] unresolved groups 0 limit None
+13 [1301, 1301, 1294, 1168, 519, 48, 2, 0] unresolved groups 0 limit None
+14 [3159, 3159, 3153, 2976, 1678, 214, 6, 0] unresolved groups 0 limit None
+15 [7741, 7741, 7735, 7496, 5005, 790, 40, 0] unresolved groups 0 limit None
+16 [19320, 19320, 19313, 18984, 14423, 3043, 201, 8, 0] unresolved groups 0 limit None
+17 [48629, 48629, 48623, 48204, 40004, 10816, 760, 40, 0] unresolved groups 0 limit None
+18 [123867, 123867, 123859, 123276, 109118, 37021, 2883, 210, 8, 0] unresolved groups 0 limit None
