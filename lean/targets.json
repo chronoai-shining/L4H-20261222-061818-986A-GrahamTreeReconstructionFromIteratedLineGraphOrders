@@ -9,5 +9,33 @@
   "harness_revision": "1380b21ebd6fb5b4bdfead5e585487f932178f23",
   "repository": "lean4human/L4H-20261222-061818-986A-GrahamTreeReconstructionFromIteratedLineGraphOrders",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "state": "preparing",
+      "target_digest": "56bc9e2b62d1f35189d018e311f76a331931c0052cca7ff3cb6673bbb3a159fb",
+      "source": {
+        "revision": "9e2e24504acab84db6c28c3b2e2276ef7e3f7b79",
+        "path": "README.md",
+        "sha256": "62c718e7b3373514ef02409320f41df604b38ebd166684fb853e34c09c3f0146",
+        "authors": [
+          "Ronald L. Graham"
+        ],
+        "locator": "Open Problem Garden 164, Problem, second sentence and sequence of vertex counts",
+        "prior_credit": "Open Problem Garden credits Ronald L. Graham. Cooper, Kay and Swifton state the conjecture explicitly and give a lower bound for the number of distinct sequences. The encoding follows the open statement by @ishaanzee."
+      },
+      "reading": {
+        "en": {
+          "statement": "Let $T$ and $U$ be finite trees. Write $L^0(G)=G$ and $L^{k+1}(G)=L(L^k(G))$ for the iterated line graphs. If $|V(L^k(T))|=|V(L^k(U))|$ for every integer $k\\ge 0$, must $T$ and $U$ be isomorphic?",
+          "title": "Do the vertex counts of iterated line graphs determine a tree?",
+          "value": "A positive answer would distinguish every pair of nonisomorphic finite trees using only the orders of their iterated line graphs."
+        },
+        "zh": {
+          "statement": "设 $T$ 和 $U$ 是两棵有限树。令 $L^0(G)=G$，并令 $L^{k+1}(G)=L(L^k(G))$，其中 $L$ 取图的线图。若每个整数 $k\\ge 0$ 都满足 $|V(L^k(T))|=|V(L^k(U))|$，则 $T$ 与 $U$ 是否一定同构？",
+          "title": "反复取线图得到的顶点数序列能否唯一确定一棵树？",
+          "value": "若答案为是，仅记录每次取线图后的顶点数和原树的顶点数，就能区分任意两棵不同构的有限树。"
+        }
+      }
+    }
+  }
 }
