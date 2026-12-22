@@ -12,18 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "open-question",
-      "state": "preparing",
-      "target_digest": "56bc9e2b62d1f35189d018e311f76a331931c0052cca7ff3cb6673bbb3a159fb",
-      "source": {
-        "revision": "9e2e24504acab84db6c28c3b2e2276ef7e3f7b79",
-        "path": "README.md",
-        "sha256": "62c718e7b3373514ef02409320f41df604b38ebd166684fb853e34c09c3f0146",
-        "authors": [
-          "Ronald L. Graham"
-        ],
-        "locator": "Open Problem Garden 164, Problem, second sentence and sequence of vertex counts",
-        "prior_credit": "Open Problem Garden credits Ronald L. Graham. Cooper, Kay and Swifton state the conjecture explicitly and give a lower bound for the number of distinct sequences. The encoding follows the open statement by @ishaanzee."
-      },
       "reading": {
         "en": {
           "statement": "Let $T$ and $U$ be finite trees. Write $L^0(G)=G$ and $L^{k+1}(G)=L(L^k(G))$ for the iterated line graphs. If $|V(L^k(T))|=|V(L^k(U))|$ for every integer $k\\ge 0$, must $T$ and $U$ be isomorphic?",
@@ -35,7 +23,43 @@
           "title": "反复取线图得到的顶点数序列能否唯一确定一棵树？",
           "value": "若答案为是，仅记录每次取线图后的顶点数和原树的顶点数，就能区分任意两棵不同构的有限树。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "Iteration zero gives the original order. A single vertex gives one followed by zeros. After an empty graph occurs, all remaining terms are zero.",
+        "correspondence": {
+          "conclusion": "There exists a graph isomorphism between the two original trees.",
+          "correspondence": "Taking zero steps preserves the given tree. Iterating the same operation on a graph paired with its vertex type permits the type to change. Comparing the cardinalities for all indices expresses equality of infinite sequences. Uniqueness is up to relabeling.",
+          "definitions": "Each step replaces the vertex type by the preceding edge set and the graph by its line graph. The starting graph is finite, so every step has finitely many vertices.",
+          "hypotheses": "Graphs are simple and undirected. A tree is nonempty, connected and acyclic. The vertices of $L(G)$ are the edges of $G$. Two distinct such vertices are adjacent exactly when the corresponding edges share an endpoint. If there are no edges the next graph has no vertices. The sequence includes all subsequent zeros.",
+          "reviewer": "site-review-Yafvkj5W7Y378jgM5bW38i1fTUMyuPw3NUfP7PoS__U",
+          "scope": "The question asks for uniqueness up to graph isomorphism from the entire infinite sequence. Equality of vertex counts at every step supplies exactly the given data. The known lower bound for the number of distinct sequences leaves uniqueness unresolved.",
+          "source_statement": "Let $T$ and $U$ be finite trees. Write $L^0(G)=G$ and $L^{k+1}(G)=L(L^k(G))$ for the iterated line graphs. If $|V(L^k(T))|=|V(L^k(U))|$ for every integer $k\\ge 0$, must $T$ and $U$ be isomorphic?"
+        },
+        "dependencies": "Finite simple graphs, connectedness, acyclicity, line graphs, finite cardinality, function iteration and graph isomorphism.",
+        "domains": "All finite nonempty trees, on possibly different vertex sets, and every nonnegative iteration index.",
+        "evidence": {
+          "audit_sha256": "3bdd9eef2db648614b4dab80c07677b29526640ad6def281924da6ef804baa9d",
+          "owner_pull_request": 1,
+          "proposal_sha256": "07eccb528853ff96b6cf9a97acc14bf8f8b9b54a810d9b1cd6bd7da6674cac8b"
+        },
+        "nonvacuity": "Two copies of the same tree under a relabeling have equal sequences. Many different trees already agree in their first two counts, which record vertices and edges.",
+        "preparer": "site-publication-9e2e24504acab84db6c28c3b2e2276ef7e3f7b79",
+        "reviewer": "site-review-Yafvkj5W7Y378jgM5bW38i1fTUMyuPw3NUfP7PoS__U",
+        "source_sha256": "62c718e7b3373514ef02409320f41df604b38ebd166684fb853e34c09c3f0146",
+        "target_digest": "56bc9e2b62d1f35189d018e311f76a331931c0052cca7ff3cb6673bbb3a159fb"
+      },
+      "source": {
+        "authors": [
+          "Ronald L. Graham"
+        ],
+        "locator": "Open Problem Garden 164, Problem, second sentence and sequence of vertex counts",
+        "path": "README.md",
+        "prior_credit": "Open Problem Garden credits Ronald L. Graham. Cooper, Kay and Swifton state the conjecture explicitly and give a lower bound for the number of distinct sequences. The encoding follows the open statement by @ishaanzee.",
+        "revision": "9e2e24504acab84db6c28c3b2e2276ef7e3f7b79",
+        "sha256": "62c718e7b3373514ef02409320f41df604b38ebd166684fb853e34c09c3f0146"
+      },
+      "state": "ready",
+      "target_digest": "56bc9e2b62d1f35189d018e311f76a331931c0052cca7ff3cb6673bbb3a159fb"
     }
   }
 }
